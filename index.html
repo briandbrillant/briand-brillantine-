@@ -3,70 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Briand & Brillantine - Trouve l'amour</title>
+<title>Briand Brillantine - POPPO LIVE</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#fff5f5;color:#222}
-header{background:#b8002e;color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-header b{font-size:22px}
-nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold}
-.hero{background:linear-gradient(135deg,#b8002e,#ff6b00);color:white;text-align:center;padding:60px 20px}
-.hero h1{font-size:38px;margin-bottom:10px}
-.hero p{font-size:18px;margin-bottom:25px}
-.btn{background:white;color:#b8002e;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px}
-.btn2{background:#222;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px}
-.section{padding:40px 20px;max-width:1000px;margin:auto}
-.cards{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
-.card{background:white;border-radius:15px;box-shadow:0 5px 20px #00000015;padding:15px;width:280px;text-align:center}
-.card img{width:100%;height:200px;object-fit:cover;border-radius:12px}
-.card h3{margin:10px 0 5px}
-.live{background:#111;color:white;text-align:center;padding:40px 20px;border-radius:20px}
-.live iframe{width:100%;max-width:700px;height:380px;border-radius:15px;margin-top:15px}
-footer{background:#111;color:white;text-align:center;padding:25px}
-footer a{color:#ffb3c1;text-decoration:none}
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#0f0f1a; color:white; padding-bottom:160px; }
+.header { background:linear-gradient(90deg,#ff0055,#ff8800); padding:15px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
+.logo { font-weight:bold; font-size:20px; }
+.coins { background:gold; color:black; padding:5px 12px; border-radius:20px; font-weight:bold; cursor:pointer; }
+.search { background:#222; margin:10px; padding:12px; border-radius:25px; color:#aaa; }
+.section-title { padding:10px 15px; font-weight:bold; font-size:18px; }
+.live-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 10px 20px 10px; }
+.live-card { background:#222; border-radius:15px; overflow:hidden; position:relative; cursor:pointer; }
+.live-card img { width:100%; height:180px; object-fit:cover; display:block; }
+.live-badge { position:absolute; top:8px; left:8px; background:#ff0055; padding:3px 8px; border-radius:10px; font-size:12px; }
+.viewers { position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.6); padding:3px 8px; border-radius:10px; font-size:12px; }
+.live-info { padding:10px; line-height:1.4; }
+.level { color:gold; font-size:12px; }
+.gift-bar { display:flex; gap:10px; overflow-x:auto; padding:10px; background:#1a1a2e; }
+.gift { background:#2a2a3e; min-width:70px; text-align:center; padding:10px; border-radius:12px; cursor:pointer; }
+.gift span { font-size:25px; display:block; }
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#1a1a2e; display:flex; justify-content:space-around; padding:12px 5px 15px 5px; z-index:100; }
+.bottom-nav div { text-align:center; font-size:12px; }
+.go-live { background:#ff0055; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:25px; margin-top:-30px; border:3px solid #0f0f1a; }
+.btn { background:linear-gradient(90deg,#ff0055,#ff8800); border:none; color:white; padding:12px 20px; border-radius:25px; font-weight:bold; width:100%; margin-top:10px; cursor:pointer; }
+.modal { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.9); z-index:200; padding:20px; overflow:auto; }
 </style>
 </head>
 <body>
 
-<header>
-<b>❤️ Briand & Brillantine</b>
-<nav><a href="#">Accueil</a><a href="#rencontre">Rencontre</a><a href="#live">Live</a><a href="#contact">Contact</a></nav>
-</header>
-
-<div class="hero">
-<h1>Trouve l'amour avec<br>Briand Brillantine ❤️</h1>
-<p>Rencontre, Live, Fun - 100% Bénin 🇧🇯</p>
-<a class="btn" href="#rencontre">Voir les Célibataires</a>
-<a class="btn2" href="#live">🔴 Regarder le LIVE</a>
+<div class="header">
+  <div class="logo">❤️ Briand Brillantine</div>
+  <div class="coins" onclick="acheter()">💰 <span id="myCoins">1000</span> +</div>
 </div>
 
-<div class="section" id="rencontre">
-<h2 style="text-align:center;margin-bottom:20px">💘 Célibataires en ligne</h2>
-<div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500"><h3>Aminata, 24 ans</h3><p>Cotonou - Cherche relation sérieuse</p><a class="btn" href="https://wa.me/22900000000">Discuter sur WhatsApp</a></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500"><h3>Kofi, 27 ans</h3><p>Abomey-Calavi - Cherche l'amour</p><a class="btn" href="https://wa.me/22900000000">Discuter sur WhatsApp</a></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=500"><h3>Fatou, 23 ans</h3><p>Porto-Novo - Célibataire</p><a class="btn" href="https://wa.me/22900000000">Discuter sur WhatsApp</a></div>
-</div>
+<div class="search">🔍 Cherche une fille, une ville...</div>
+
+<div class="section-title">🔴 LIVE en cours - Comme POPPO</div>
+
+<div class="live-grid">
+  <div class="live-card" onclick="openLive('Aïcha','Cotonou')">
+    <span class="live-badge">● LIVE</span><span class="viewers">👁 1.2k</span>
+    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400">
+    <div class="live-info"><b>Aïcha, 22 ans</b><br><span class="level">⭐⭐⭐ Super Star</span><br>Cotonou • 12.5k fans</div>
+  </div>
+  <div class="live-card" onclick="openLive('Grâce','Calavi')">
+    <span class="live-badge">● LIVE</span><span class="viewers">👁 856</span>
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400">
+    <div class="live-info"><b>Grâce, 20 ans</b><br><span class="level">⭐⭐ Star</span><br>Calavi • 8.2k fans</div>
+  </div>
+  <div class="live-card" onclick="openLive('Mireille','Porto-Novo')">
+    <span class="live-badge">● LIVE</span><span class="viewers">👁 2.1k</span>
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400">
+    <div class="live-info"><b>Mireille, 24 ans</b><br><span class="level">⭐⭐⭐⭐ Légende</span><br>Porto-Novo • 25k fans</div>
+  </div>
+  <div class="live-card" onclick="openLive('Sarah','Parakou')">
+    <span class="live-badge">● LIVE</span><span class="viewers">👁 432</span>
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400">
+    <div class="live-info"><b>Sarah, 21 ans</b><br><span class="level">⭐ Débutante</span><br>Parakou • 1.1k fans</div>
+  </div>
 </div>
 
-<div class="section" id="live">
-<div class="live">
-<h2>🔴 LIVE EN DIRECT</h2>
-<p>Chaque semaine, viens parler avec Briand en direct !</p>
-<!-- Mets ici ton lien YouTube Live -->
-<a href="https://www.youtube.com/@briandbrillantine" style="display:inline-block;background:#ff0000;color:white;padding:15px 30px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:20px">▶️ Voir ma chaîne YouTube</a>
-<p style="margin-top:15px">Abonne-toi : youtube.com/@briandbrillantine</p>
-</div>
-</div>
-
-<div class="section" id="contact" style="text-align:center">
-<h2>📱 Contact</h2><br>
-<p>WhatsApp : +229 01 60 19 71 09</p>
-<p>YouTube : Briand Brillantine</p>
-<p>TikTok : @briandbrillantine</p>
-<p>Site : www.briand-brillantine.com</p>
+<div style="padding:0 15px 15px 15px">
+  <div class="section-title" style="padding-left:0">🎁 Cadeaux POPPO</div>
+  <div class="gift-bar">
+    <div class="gift" onclick="sendGift('🌹 Rose',10)"><span>🌹</span>Rose<br>10 🪙</div>
+    <div class="gift" onclick="sendGift('❤️ Coeur',50)"><span>❤️</span>Coeur<br>50 🪙</div>
+    <div class="gift" onclick="sendGift('💎 Diamant',100)"><span>💎</span>Diamant<br>100 🪙</div>
+    <div class="gift" onclick="sendGift('🚗 Voiture',1000)"><span>🚗</span>Voiture<br>1000 🪙</div>
+    <div class="gift" onclick="sendGift('👑 Couronne',5000)"><span>👑</span>Couronne<br>5000 🪙</div>
+  </div>
+  <button class="btn" onclick="goLive()">🔴 LANCER MON LIVE - GO LIVE</button>
+  <button class="btn" style="background:#25D366" onclick="window.open('https://wa.me/2290160197109')">💬 WHATSAPP</button>
 </div>
 
-<footer>© 2026 Briand & Brillantine - Tous droits réservés ❤️</footer>
+<!-- MODAL LIVE -->
+<div id="liveModal" class="modal">
+  <h2 id="liveName">LIVE</h2>
+  <p id="liveChat" style="background:#222; padding:15px; margin:15px 0; border-radius:10px; height:200px; overflow:auto;">💬 Chat en direct...<br>👤 Fan1: Bonjour belle ❤️<br>👤 Fan2: Tu es magnifique !<br></p>
+  <input id="chatInput" placeholder="Écris un message..." style="width:100%; padding:12px; border-radius:20px; border:none;">
+  <button class="btn" onclick="sendChat()">Envoyer</button>
+  <div class="gift-bar">
+    <div class="gift" onclick="sendGift('🌹 Rose',10)"><span>🌹</span>10 🪙</div>
+    <div class="gift" onclick="sendGift('❤️ Coeur',50)"><span>❤️</span>50 🪙</div>
+    <div class="gift" onclick="sendGift('🚗 Voiture',1000)"><span>🚗</span>1000 🪙</div>
+  </div>
+  <button class="btn" style="background:#555" onclick="closeLive()">Fermer le LIVE</button>
+</div>
+
+<div class="bottom-nav">
+  <div>🏠<br>Accueil</div>
+  <div>🔍<br>Découvrir</div>
+  <div class="go-live" onclick="goLive()">●</div>
+  <div>💬<br>Messages</div>
+  <div>👤<br>Moi</div>
+</div>
+
+<script>
+let coins = 1000;
+function openLive(nom, ville){
+  document.getElementById('liveName').innerText = '🔴 LIVE de ' + nom + ' - ' + ville;
+  document.getElementById('liveModal').style.display = 'block';
+}
+function closeLive(){ document.getElementById('liveModal').style.display='none'; }
+function sendGift(nom, prix){
+  if(coins < prix){ alert('Pas assez de pièces ! Achète avec MTN MoMo'); return; }
+  coins -= prix;
+  document.getElementById('myCoins').innerText = coins;
+  alert('Tu as envoyé ' + nom + ' ! 🎁 Merci !');
+}
+function acheter(){ alert('Recharge avec MTN MoMo / Moov Money :\n1000 pièces = 1000 FCFA\nWhatsApp : +229 01 60 19 71 09'); }
+function sendChat(){
+  let msg = document.getElementById('chatInput').value;
+  if(msg) document.getElementById('liveChat').innerHTML += '<br>👤 Toi: ' + msg;
+  document.getElementById('chatInput').value='';
+}
+function goLive(){ alert('Pour lancer ton LIVE, envoie WhatsApp à Briand : +229 01 60 19 71 09'); }
+</script>
 </body>
-</html>
+  </html>
