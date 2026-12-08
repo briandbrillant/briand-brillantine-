@@ -26,7 +26,10 @@ body { background:#0f0f1a; color:white; padding-bottom:160px; }
 .bottom-nav div { text-align:center; font-size:12px; }
 .go-live { background:#ff0055; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:25px; margin-top:-30px; border:3px solid #0f0f1a; }
 .btn { background:linear-gradient(90deg,#ff0055,#ff8800); border:none; color:white; padding:12px 20px; border-radius:25px; font-weight:bold; width:100%; margin-top:10px; cursor:pointer; }
-.modal { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.9); z-index:200; padding:20px; overflow:auto; }
+.modal { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.95); z-index:200; padding:20px; overflow:auto; }
+.mtn-card { background:#FFCC00; color:black; border-radius:15px; padding:15px; margin:10px 0; text-align:center; }
+.mtn-option { background:#222; padding:15px; border-radius:12px; margin:8px 0; display:flex; justify-content:space-between; align-items:center; cursor:pointer; border:2px solid #333; }
+.mtn-option:active { border-color:#FFCC00; }
 </style>
 </head>
 <body>
@@ -72,8 +75,35 @@ body { background:#0f0f1a; color:white; padding-bottom:160px; }
     <div class="gift" onclick="sendGift('🚗 Voiture',1000)"><span>🚗</span>Voiture<br>1000 🪙</div>
     <div class="gift" onclick="sendGift('👑 Couronne',5000)"><span>👑</span>Couronne<br>5000 🪙</div>
   </div>
+  <button class="btn" onclick="acheter()" style="background:#FFCC00; color:black;">💛 RECHARGER AVEC MTN MOMO</button>
   <button class="btn" onclick="goLive()">🔴 LANCER MON LIVE - GO LIVE</button>
-  <button class="btn" style="background:#25D366" onclick="window.open('https://wa.me/2290160197109')">💬 WHATSAPP</button>
+  <button class="btn" style="background:#25D366" onclick="window.open('https://wa.me/2290142314707')">💬 WHATSAPP MTN</button>
+</div>
+
+<!-- MODAL MTN MOMO -->
+<div id="mtnModal" class="modal">
+  <h2 style="text-align:center;">💛 MTN MoMo - Recharger</h2>
+  <div class="mtn-card">
+    <b style="font-size:22px;">MTN MoMo</b><br>
+    <span style="font-size:18px; font-weight:bold;">01 42 31 47 07</span><br>
+    Nom: Briand Brillantine<br>
+    <small>Envoyez le montant exact par MTN MoMo</small>
+  </div>
+  <p style="text-align:center; color:#ccc;">Choisis ton pack :</p>
+  <div class="mtn-option" onclick="choisirPack(1000,1000)"><div><b>1000 Pièces</b><br><small>Pour commencer</small></div><b>1000 FCFA</b></div>
+  <div class="mtn-option" onclick="choisirPack(5000,5000)"><div><b>5000 Pièces</b><br><small>⭐ Populaire</small></div><b>5000 FCFA</b></div>
+  <div class="mtn-option" onclick="choisirPack(10000,10000)"><div><b>10000 Pièces</b><br><small>🔥 Meilleur prix</small></div><b>10000 FCFA</b></div>
+  <div class="mtn-option" onclick="choisirPack(50000,50000)"><div><b>50000 Pièces</b><br><small>👑 VIP - Pour les gros cadeaux</small></div><b>50000 FCFA</b></div>
+  <div id="mtnDetail" style="display:none; background:#222; padding:15px; border-radius:12px; margin-top:10px;">
+    <b id="mtnText"></b><br><br>
+    <b>Étapes :</b><br>
+    1. Tape <b>*880#</b> sur ton téléphone MTN<br>
+    2. Envoie à <b>01 42 31 47 07</b><br>
+    3. Prends capture d'écran du reçu<br>
+    4. Envoie la capture sur WhatsApp<br><br>
+    <button class="btn" style="background:#FFCC00; color:black;" onclick="payerMTN()">📱 J'AI PAYÉ - ENVOYER CAPTURE</button>
+  </div>
+  <button class="btn" style="background:#555" onclick="closeMTN()">Fermer</button>
 </div>
 
 <!-- MODAL LIVE -->
@@ -90,6 +120,7 @@ body { background:#0f0f1a; color:white; padding-bottom:160px; }
   <button class="btn" style="background:#555" onclick="closeLive()">Fermer le LIVE</button>
 </div>
 
+<div style="height:120px"></div>
 <div class="bottom-nav">
   <div>🏠<br>Accueil</div>
   <div>🔍<br>Découvrir</div>
@@ -100,24 +131,36 @@ body { background:#0f0f1a; color:white; padding-bottom:160px; }
 
 <script>
 let coins = 1000;
+let packChoisi = 0;
+let prixChoisi = 0;
 function openLive(nom, ville){
   document.getElementById('liveName').innerText = '🔴 LIVE de ' + nom + ' - ' + ville;
   document.getElementById('liveModal').style.display = 'block';
 }
 function closeLive(){ document.getElementById('liveModal').style.display='none'; }
 function sendGift(nom, prix){
-  if(coins < prix){ alert('Pas assez de pièces ! Achète avec MTN MoMo'); return; }
+  if(coins < prix){ alert('Pas assez de pièces ! Recharge avec MTN MoMo'); acheter(); return; }
   coins -= prix;
   document.getElementById('myCoins').innerText = coins;
   alert('Tu as envoyé ' + nom + ' ! 🎁 Merci !');
 }
-function acheter(){ alert('Recharge avec MTN MoMo / Moov Money :\n1000 pièces = 1000 FCFA\nWhatsApp : +229 01 60 19 71 09'); }
+function acheter(){ document.getElementById('mtnModal').style.display='block'; }
+function closeMTN(){ document.getElementById('mtnModal').style.display='none'; }
+function choisirPack(pieces, prix){
+  packChoisi = pieces; prixChoisi = prix;
+  document.getElementById('mtnDetail').style.display='block';
+  document.getElementById('mtnText').innerText = 'Tu as choisi : ' + pieces + ' pièces pour ' + prix + ' FCFA';
+}
+function payerMTN(){
+  let msg = 'Bonjour Briand, j’ai payé ' + prixChoisi + ' FCFA par MTN MoMo pour ' + packChoisi + ' pièces. Voici ma capture :';
+  window.open('https://wa.me/2290142314707?text=' + encodeURIComponent(msg));
+}
 function sendChat(){
   let msg = document.getElementById('chatInput').value;
   if(msg) document.getElementById('liveChat').innerHTML += '<br>👤 Toi: ' + msg;
   document.getElementById('chatInput').value='';
 }
-function goLive(){ alert('Pour lancer ton LIVE, envoie WhatsApp à Briand : +229 01 60 19 71 09'); }
+function goLive(){ alert('Pour lancer ton LIVE, envoie WhatsApp à Briand MTN : +229 01 42 31 47 07'); }
 </script>
 </body>
-  </html>
+</html>
